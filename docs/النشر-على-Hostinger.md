@@ -1,6 +1,6 @@
 # نشر المشروع على Hostinger
 
-الدومين المستهدف هو `cv.logicstack.tech`. المشروع تطبيق Next.js ديناميكي، لذلك أنشئه في Hostinger كـ **Web App** مستقل، وليس كمجلد ملفات PHP عادي.
+الدومين المستهدف هو `my-cv.logicstack.tech`. المشروع تطبيق Next.js ديناميكي، لذلك أنشئه في Hostinger كـ **Web App** مستقل، وليس كمجلد ملفات PHP عادي.
 
 ## قاعدة البيانات
 
@@ -11,7 +11,7 @@
 ## إنشاء تطبيق الويب
 
 1. في Hostinger افتح **Websites → Create site → Web App**.
-2. اختر `cv.logicstack.tech` أو أضفه كنطاق فرعي إذا لم يظهر.
+2. اختر `my-cv.logicstack.tech` أو أضفه كنطاق فرعي إذا لم يظهر.
 3. اربط مستودع Git أو ارفع ملف ZIP للمشروع.
 4. اختر إطار **Next.js** وإصدار **Node.js 24**.
 5. استخدم أمر البناء `npm run build` وأمر التشغيل `npm run start` إذا طلبتهما الشاشة.

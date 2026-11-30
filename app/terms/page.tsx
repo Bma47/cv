@@ -1,5 +1,12 @@
 import Link from 'next/link'
+import type { Metadata } from 'next'
 import { ArrowRight, FileText } from 'lucide-react'
+
+export const metadata: Metadata = {
+  title: 'الشروط والأحكام | Terms — CV Builder',
+  description: 'Terms for using the CV Builder platform.',
+  alternates: { canonical: '/terms' },
+}
 
 export default function TermsPage() {
   return (

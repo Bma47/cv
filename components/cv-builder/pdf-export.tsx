@@ -6,7 +6,13 @@ import { Download, Loader2 } from 'lucide-react'
 import { useCVStore } from '@/lib/stores/cv-store'
 import { ModernTemplate, MinimalTemplate } from './templates'
 
-export function PDFExport() {
+export function PDFExport({
+  className,
+  compact = false,
+}: {
+  className?: string
+  compact?: boolean
+} = {}) {
   const pdfRef = useRef<HTMLDivElement>(null)
   const [isExporting, setIsExporting] = useState(false)
   const { template, title, language } = useCVStore()
@@ -158,21 +164,28 @@ export function PDFExport() {
     <>
       <Button
         onClick={handleDownload}
-        className="w-full"
-        size="lg"
+        className={className ?? 'w-full'}
+        size={compact ? 'sm' : 'lg'}
         disabled={isExporting}
         aria-busy={isExporting}
-      >
-        {isExporting ? <Loader2 className="h-5 w-5 ml-2 animate-spin" /> : <Download className="h-5 w-5 ml-2" />}
-        {isExporting
-          ? isEn ? 'جارٍ تجهيز PDF...' : 'جارٍ تجهيز ملف PDF...'
+        aria-label={isExporting
+          ? isEn ? 'Preparing PDF' : 'جارٍ تجهيز ملف PDF'
           : isEn ? 'Download PDF' : 'تنزيل PDF'}
+      >
+        {isExporting
+          ? <Loader2 className={`h-5 w-5 animate-spin ${compact ? '' : isEn ? 'mr-2' : 'ml-2'}`} />
+          : <Download className={`h-5 w-5 ${compact ? '' : isEn ? 'mr-2' : 'ml-2'}`} />}
+        <span className={compact ? 'hidden lg:inline' : undefined}>
+          {isExporting
+            ? isEn ? 'جارٍ تجهيز PDF...' : 'جارٍ تجهيز ملف PDF...'
+            : isEn ? 'Download PDF' : 'تنزيل PDF'}
+        </span>
       </Button>
-      <p className="text-xs text-muted-foreground mt-2 text-center">
+      {!compact && <p className="text-xs text-muted-foreground mt-2 text-center">
         {isEn
           ? 'The PDF downloads directly. On iPhone, use Share → Save to Files if prompted.'
           : 'يتم تنزيل PDF مباشرة. على iPhone اختر مشاركة ثم حفظ في الملفات إذا ظهرت المعاينة.'}
-      </p>
+      </p>}
       <div
         ref={pdfRef}
         className="cv-pdf-document"

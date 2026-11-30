@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { Noto_Kufi_Arabic, Tajawal, Cairo, Amiri, Almarai } from 'next/font/google'
+import { SiteWebMcpTools } from '@/components/webmcp/site-tools'
 import './globals.css'
 
 const notoKufiArabic = Noto_Kufi_Arabic({ 
@@ -36,12 +37,13 @@ const almarai = Almarai({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://cv.logicstack.tech'),
+  metadataBase: new URL('https://my-cv.logicstack.tech'),
   title: 'بناء السيرة الذاتية | CV Builder',
- description:
+  description:
     'منصة مجانية لإنشاء سيرة ذاتية احترافية باللغة العربية والإنجليزية، مقدمة من مؤسسة نخلة لتنمية ورعاية الأمومة والطفولة.',
-   generator: 'EDU-NAKHLA',
-     keywords: [
+  alternates: { canonical: '/' },
+  generator: 'EDU-NAKHLA',
+  keywords: [
     'CV',
     'Resume',
     'سيرة ذاتية',
@@ -52,7 +54,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'منصة بناء السيرة الذاتية',
     description: 'أنشئ سيرتك الذاتية بالعربية أو الإنجليزية خلال دقائق.',
-    url: 'https://cv.logicstack.tech',
+    url: 'https://my-cv.logicstack.tech',
     siteName: 'CV Builder',
     images: ['/opengraph-image.png'],
     locale: 'ar_AR',
@@ -92,6 +94,7 @@ export default function RootLayout({
     >
       <body className="font-sans antialiased bg-background" suppressHydrationWarning>
         {children}
+        <SiteWebMcpTools />
       </body>
     </html>
   )

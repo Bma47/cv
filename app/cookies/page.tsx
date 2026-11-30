@@ -1,5 +1,12 @@
 import Link from 'next/link'
+import type { Metadata } from 'next'
 import { ArrowRight, FileText } from 'lucide-react'
+
+export const metadata: Metadata = {
+  title: 'سياسة ملفات تعريف الارتباط | Cookies — CV Builder',
+  description: 'Cookie information for the CV Builder platform.',
+  alternates: { canonical: '/cookies' },
+}
 
 export default function CookiesPage() {
   return (

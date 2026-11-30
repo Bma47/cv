@@ -249,6 +249,8 @@ export function CVBuilder({
           </div>
 
           <div className="flex items-center gap-2">
+            <PDFExport className="h-9 px-3 shadow-sm" compact />
+
             <Button
               variant="outline"
               size="sm"
@@ -382,7 +384,6 @@ export function CVBuilder({
             {activeTab === 'settings' && (
               <div className="p-4 space-y-4">
                 <SettingsPanel />
-                <PDFExport />
               </div>
             )}
           </div>
@@ -400,9 +401,6 @@ export function CVBuilder({
               </div>
             </div>
 
-            <div className="p-4 border-t bg-background">
-              <PDFExport />
-            </div>
           </div>
         </main>
 

@@ -14,6 +14,72 @@ import {
   ArrowLeft,
 } from 'lucide-react'
 
+const siteStructuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': 'https://my-cv.logicstack.tech/#organization',
+      name: 'مؤسسة نخلة لتنمية ورعاية الأمومة والطفولة',
+      alternateName: 'Nakhla Foundation for Motherhood and Childhood Care and Development',
+      url: 'https://www.nakhla-found.com/',
+      logo: 'https://my-cv.logicstack.tech/logoz.png',
+      email: 'info@nakhla-found.com',
+      telephone: '+33759889586',
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Deir ez-Zor',
+        addressCountry: 'SY',
+      },
+      sameAs: [
+        'https://www.nakhla-found.com/',
+        'https://sy.linkedin.com/company/nakhla-found',
+      ],
+      contactPoint: {
+        '@type': 'ContactPoint',
+        contactType: 'customer support',
+        email: 'info@nakhla-found.com',
+        telephone: '+33759889586',
+        url: 'https://my-cv.logicstack.tech/contact',
+        availableLanguage: ['Arabic', 'English'],
+      },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': 'https://my-cv.logicstack.tech/#website',
+      url: 'https://my-cv.logicstack.tech/',
+      name: 'منصة بناء السيرة الذاتية | CV Builder',
+      description:
+        'Free web application for creating professional CVs in Arabic and English.',
+      inLanguage: ['ar', 'en'],
+      publisher: { '@id': 'https://my-cv.logicstack.tech/#organization' },
+    },
+    {
+      '@type': 'SoftwareApplication',
+      '@id': 'https://my-cv.logicstack.tech/#application',
+      name: 'CV Builder',
+      applicationCategory: 'BusinessApplication',
+      operatingSystem: 'Web browser',
+      url: 'https://my-cv.logicstack.tech/',
+      description:
+        'Create, edit, preview, and download professional Arabic or English CVs as PDF.',
+      inLanguage: ['ar', 'en'],
+      isAccessibleForFree: true,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+      provider: { '@id': 'https://my-cv.logicstack.tech/#organization' },
+    },
+    {
+      '@type': 'WebPage',
+      '@id': 'https://my-cv.logicstack.tech/#webpage',
+      url: 'https://my-cv.logicstack.tech/',
+      name: 'Build a professional CV in Arabic or English',
+      isPartOf: { '@id': 'https://my-cv.logicstack.tech/#website' },
+      about: { '@id': 'https://my-cv.logicstack.tech/#application' },
+      inLanguage: ['ar', 'en'],
+    },
+  ],
+}
+
 export default async function Home({
   searchParams,
 }: {
@@ -66,6 +132,12 @@ export default async function Home({
       dir={isEn ? 'ltr' : 'rtl'}
       className="min-h-screen overflow-hidden bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 relative"
     >
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(siteStructuredData).replace(/</g, '\\u003c'),
+        }}
+      />
       <style>{`
         @keyframes floatBlob {
           0%, 100% { transform: translateY(0) scale(1); }
@@ -339,12 +411,28 @@ export default async function Home({
               {isEn ? 'Terms' : 'الشروط والأحكام'}
             </Link>
 
+            <Link href={`/about?lang=${lang}`} className="text-slate-300 hover:text-white">
+              {isEn ? 'About' : 'عن المنصة'}
+            </Link>
+
+            <Link href={`/contact?lang=${lang}`} className="text-slate-300 hover:text-white">
+              {isEn ? 'Contact' : 'تواصل معنا'}
+            </Link>
+
             <Link
               href="/mentions-legales"
               className="text-slate-300 hover:text-white"
             >
               Mentions légales
             </Link>
+          </div>
+          <div className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 border-t border-slate-800 pt-6 text-sm text-slate-300">
+            <a href="mailto:info@nakhla-found.com" className="hover:text-white">
+              info@nakhla-found.com
+            </a>
+            <a href="tel:+33759889586" className="hover:text-white" dir="ltr">
+              +33 7 59 88 95 86
+            </a>
           </div>
         </div>
       </footer>

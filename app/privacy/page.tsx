@@ -1,5 +1,12 @@
 import Link from 'next/link'
+import type { Metadata } from 'next'
 import { ArrowRight, FileText } from 'lucide-react'
+
+export const metadata: Metadata = {
+  title: 'سياسة الخصوصية | Privacy Policy — CV Builder',
+  description: 'Privacy information for the CV Builder platform.',
+  alternates: { canonical: '/privacy' },
+}
 
 export default function PrivacyPage() {
   return (

@@ -1,5 +1,12 @@
 import Link from 'next/link'
+import type { Metadata } from 'next'
 import { ArrowRight, FileText } from 'lucide-react'
+
+export const metadata: Metadata = {
+  title: 'Mentions légales | Legal notice — CV Builder',
+  description: 'Legal information and contact details for CV Builder.',
+  alternates: { canonical: '/mentions-legales' },
+}
 
 export default function MentionsLegalesPage() {
   return (
@@ -37,7 +44,7 @@ export default function MentionsLegalesPage() {
             </h2>
 
             <p>
-              Le site est hébergé par Vercel Inc.
+              Le site est hébergé par Hostinger.
             </p>
           </section>
 
@@ -57,13 +64,8 @@ export default function MentionsLegalesPage() {
               Contact
             </h2>
 
-            <a
-              href="https://www.nakhla-found.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-primary hover:underline"
-            >
-              https://www.nakhla-found.com/
+            <a href="mailto:info@nakhla-found.com" className="text-primary hover:underline">
+              info@nakhla-found.com
             </a>
           </section>
 
