@@ -1,6 +1,7 @@
 import { generateText, Output } from 'ai'
 import { gateway } from '@ai-sdk/gateway'
 import { openai } from '@ai-sdk/openai'
+import { createGoogleGenerativeAI } from '@ai-sdk/google'
 import { z } from 'zod'
 import { NextResponse } from 'next/server'
 import { getCurrentUser } from '@/lib/auth/session'
@@ -62,9 +63,10 @@ export async function POST(request: Request) {
 
     const openAIKey = process.env.OPENAI_API_KEY
     const gatewayKey = process.env.AI_GATEWAY_API_KEY
-    if (!openAIKey && !gatewayKey) {
+    const geminiKey = process.env.GEMINI_API_KEY
+    if (!openAIKey && !gatewayKey && !geminiKey) {
       return NextResponse.json({
-        error: 'AI is not configured. Add OPENAI_API_KEY or AI_GATEWAY_API_KEY to the Hostinger app environment, then restart the app.',
+        error: 'AI is not configured. Add GEMINI_API_KEY, OPENAI_API_KEY, or AI_GATEWAY_API_KEY to the Hostinger app environment, then restart the app.',
         code: 'AI_KEY_MISSING',
       }, { status: 503 })
     }
@@ -76,9 +78,11 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Biography must be between 30 and 8000 characters.' }, { status: 400 })
     }
 
-    const model = openAIKey
-      ? openai(process.env.OPENAI_MODEL || 'gpt-5-mini')
-      : gateway(process.env.AI_MODEL || 'openai/gpt-5.4-nano')
+    const model = geminiKey
+      ? createGoogleGenerativeAI({ apiKey: geminiKey })(process.env.GEMINI_MODEL || 'gemini-2.5-flash')
+      : openAIKey
+        ? openai(process.env.OPENAI_MODEL || 'gpt-5-mini')
+        : gateway(process.env.AI_MODEL || 'openai/gpt-5.4-nano')
 
     const result = await generateText({
       model,
@@ -101,11 +105,25 @@ export async function POST(request: Request) {
       name: failure.name,
       message: failure.message.slice(0, 500),
       statusCode,
-      provider: process.env.OPENAI_API_KEY ? 'openai' : 'gateway',
+      provider: process.env.GEMINI_API_KEY ? 'google-gemini' : process.env.OPENAI_API_KEY ? 'openai' : 'gateway',
     })
+    const errorCode = statusCode === 401 || statusCode === 403
+      ? 'AI_KEY_REJECTED'
+      : statusCode === 402 || statusCode === 429
+        ? 'AI_QUOTA_OR_BILLING'
+        : statusCode === 404
+          ? 'AI_MODEL_UNAVAILABLE'
+          : 'AI_PROVIDER_ERROR'
+    const message = errorCode === 'AI_KEY_REJECTED'
+      ? 'The AI provider rejected this key. Check that the key belongs to the selected provider.'
+      : errorCode === 'AI_QUOTA_OR_BILLING'
+        ? 'The AI provider quota is exhausted or billing is not enabled. Check the provider usage dashboard.'
+        : errorCode === 'AI_MODEL_UNAVAILABLE'
+          ? 'The configured AI model is unavailable for this API key. Check GEMINI_MODEL, OPENAI_MODEL, or AI_MODEL.'
+          : 'The AI provider rejected the request. Check the server runtime log for the provider status.'
     return NextResponse.json({
-      error: 'The AI provider rejected the request. Check that the key matches the selected provider, has API billing enabled, and the configured model is available.',
-      code: 'AI_PROVIDER_ERROR',
+      error: message,
+      code: errorCode,
     }, { status: 502 })
   }
 }
