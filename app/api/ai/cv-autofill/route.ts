@@ -78,8 +78,12 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Biography must be between 30 and 8000 characters.' }, { status: 400 })
     }
 
+    const configuredGeminiModel = process.env.GEMINI_MODEL
+    const geminiModel = !configuredGeminiModel || configuredGeminiModel === 'gemini-2.5-flash'
+      ? 'gemini-3.8-flash'
+      : configuredGeminiModel
     const model = geminiKey
-      ? createGoogleGenerativeAI({ apiKey: geminiKey })(process.env.GEMINI_MODEL || 'gemini-2.5-flash')
+      ? createGoogleGenerativeAI({ apiKey: geminiKey })(geminiModel)
       : openAIKey
         ? openai(process.env.OPENAI_MODEL || 'gpt-5-mini')
         : gateway(process.env.AI_MODEL || 'openai/gpt-5.4-nano')
