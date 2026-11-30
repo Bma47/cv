@@ -16,7 +16,7 @@
 4. اختر إطار **Next.js** وإصدار **Node.js 24**.
 5. استخدم أمر البناء `npm run build` وأمر التشغيل `npm run start` إذا طلبتهما الشاشة.
 6. أضف `DB_DRIVER=mysql` و`DB_HOST=127.0.0.1` و`DB_PORT=3306` و`DB_NAME` و`DB_USER` و`DB_PASSWORD`، إضافة إلى `NODE_ENV=production`. يقبل التطبيق أيضًا أسماء `MYSQL_HOST` و`MYSQL_PORT` و`MYSQL_DATABASE` و`MYSQL_USER` و`MYSQL_PASSWORD`. أضفها من إعدادات Environment Variables في Hostinger، ولا ترفع ملف `.env` إلى GitHub. إذا غاب `DB_DRIVER` فوجود `DB_NAME` يختار MySQL تلقائيًا.
-   لتشغيل تعبئة السيرة بالذكاء الاصطناعي، أضف `AI_GATEWAY_API_KEY` من إعدادات Environment Variables كقيمة سرية. يمكن تغيير النموذج عبر `AI_MODEL`؛ القيمة الافتراضية `openai/gpt-5.4-nano`. لا تضع المفتاح في ملفات المشروع أو GitHub. قد تترتب تكلفة على طلبات التوليد حسب مزود النموذج والاستخدام.
+   لتشغيل تعبئة السيرة بالذكاء الاصطناعي، أضف مفتاح OpenAI كـ`OPENAI_API_KEY` أو مفتاح AI Gateway كـ`AI_GATEWAY_API_KEY` ضمن Environment Variables. يختار التطبيق OpenAI إذا وُجد المفتاحان معًا. نماذج OpenAI الافتراضية `gpt-5-mini` ويمكن تغييرها عبر `OPENAI_MODEL`؛ نموذج Gateway الافتراضي `openai/gpt-5.4-nano` ويمكن تغييره عبر `AI_MODEL`. ضع المفتاح كقيمة سرية في Hostinger فقط، لا في ملفات المشروع أو GitHub. بعد إضافة المتغيرات أعد تشغيل التطبيق/انشر build جديدًا. قد تترتب تكلفة على طلبات التوليد.
 7. أضف `CV_UPLOAD_DIR` كمسار قابل للكتابة خارج مجلدات البناء. Hostinger ينشئ مجلد بناء جديدًا عند كل نشر، ويُدار محتوى مجلدات البناء بواسطة منصة النشر.
 8. انشر التطبيق، فعّل SSL، ثم اختبر التسجيل والدخول وإنشاء CV ورفع صورة.
 
