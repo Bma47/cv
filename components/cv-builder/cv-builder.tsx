@@ -1,7 +1,8 @@
 'use client'
 
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useRef } from 'react'
 import { useRouter } from 'next/navigation'
+import { toast } from 'sonner'
 import { useCVStore } from '@/lib/stores/cv-store'
 import { SectionNav } from './section-nav'
 import { SectionContent } from './section-content'
@@ -52,6 +53,8 @@ export function CVBuilder({
 
   const [isMobileNavOpen, setIsMobileNavOpen] =
     useState(false)
+  const saveInProgress = useRef(false)
+  const autoSaveFailedFor = useRef<string | null>(null)
 
   const isEn = language === 'en'
 
@@ -74,6 +77,16 @@ export function CVBuilder({
     setLanguage,
     resetCV,
   } = useCVStore()
+
+  const draftSignature = JSON.stringify({
+    title,
+    template,
+    data,
+    themeSettings,
+    photoUrl,
+    backgroundUrl,
+    language,
+  })
 
   const loadExistingCV = useCallback(async (id: string) => {
     try {
@@ -105,6 +118,8 @@ export function CVBuilder({
   }, [cvId, currentCvId, language, resetCV, setLanguage])
 
   const handleSave = useCallback(async () => {
+    if (saveInProgress.current) return
+    saveInProgress.current = true
     setIsSaving(true)
 
     try {
@@ -152,16 +167,32 @@ export function CVBuilder({
         )
       }
 
-      setIsDirty(false)
+      const latest = useCVStore.getState()
+      const latestSignature = JSON.stringify({
+        title: latest.title,
+        template: latest.template,
+        data: latest.data,
+        themeSettings: latest.themeSettings,
+        photoUrl: latest.photoUrl,
+        backgroundUrl: latest.backgroundUrl,
+        language: latest.language,
+      })
+      if (latestSignature === draftSignature) setIsDirty(false)
+      autoSaveFailedFor.current = null
     } catch (error) {
       console.error('Save error:', error)
-
-      alert(
-        isEn
-          ? 'Failed to save the resume. Please try again.'
-          : 'فشل في حفظ السيرة الذاتية. يرجى المحاولة مرة أخرى.'
+      autoSaveFailedFor.current = draftSignature
+      toast.error(
+        isEn ? 'Could not save your CV' : 'تعذّر حفظ السيرة الذاتية',
+        {
+          description: isEn
+            ? 'Check your database connection. Your current edits are still on this page.'
+            : 'تحقق من اتصال قاعدة البيانات. تعديلاتك الحالية ما زالت ظاهرة في الصفحة.',
+          duration: 6000,
+        },
       )
     } finally {
+      saveInProgress.current = false
       setIsSaving(false)
     }
   }, [
@@ -173,7 +204,19 @@ export function CVBuilder({
     backgroundUrl,
     cvId,
     language,
+    draftSignature,
+    setCvId,
+    setIsSaving,
+    setIsDirty,
+    isEn,
+    router,
   ])
+
+  useEffect(() => {
+    if (!isDirty || isSaving || autoSaveFailedFor.current === draftSignature) return
+    const timer = window.setTimeout(() => void handleSave(), 1200)
+    return () => window.clearTimeout(timer)
+  }, [draftSignature, handleSave, isDirty, isSaving])
 
   const handleLogout = async () => {
     await fetch('/api/auth/signout', { method: 'POST' })
@@ -277,7 +320,7 @@ export function CVBuilder({
             <Button
               variant="outline"
               size="sm"
-              onClick={handleSave}
+              onClick={() => void handleSave()}
               disabled={isSaving || !isDirty}
             >
               {isSaving ? (

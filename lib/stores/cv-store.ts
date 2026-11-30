@@ -11,6 +11,7 @@ import {
   Certificate,
   CVSection,
   CVTemplate,
+  GeneratedCVData,
 } from '@/lib/types/cv'
 
 type CVLanguage = 'ar' | 'en'
@@ -65,6 +66,7 @@ interface CVState {
   setIsDirty: (isDirty: boolean) => void
   setIsSaving: (isSaving: boolean) => void
   setSectionOrder: (order: CVSection[]) => void
+  applyGeneratedData: (generated: GeneratedCVData) => void
 
   updatePersonalInfo: (field: keyof CVData['personalInfo'], value: string) => void
 
@@ -165,6 +167,37 @@ export const useCVStore = create<CVState>((set) => ({
   setIsDirty: (isDirty) => set({ isDirty }),
   setIsSaving: (isSaving) => set({ isSaving }),
   setSectionOrder: (order) => set({ sectionOrder: order, isDirty: true }),
+
+  applyGeneratedData: (generated) =>
+    set((state) => ({
+      data: {
+        personalInfo: {
+          ...state.data.personalInfo,
+          ...Object.fromEntries(
+            Object.entries(generated.personalInfo).filter(([, value]) => typeof value === 'string' && value.trim()),
+          ),
+        },
+        experiences: generated.experiences.length
+          ? generated.experiences.map((item) => ({ ...item, id: crypto.randomUUID() }))
+          : state.data.experiences,
+        education: generated.education.length
+          ? generated.education.map((item) => ({ ...item, id: crypto.randomUUID() }))
+          : state.data.education,
+        skills: generated.skills.length
+          ? generated.skills.map((item) => ({ ...item, id: crypto.randomUUID() }))
+          : state.data.skills,
+        languages: generated.languages.length
+          ? generated.languages.map((item) => ({ ...item, id: crypto.randomUUID() }))
+          : state.data.languages,
+        projects: generated.projects.length
+          ? generated.projects.map((item) => ({ ...item, id: crypto.randomUUID() }))
+          : state.data.projects,
+        certificates: generated.certificates.length
+          ? generated.certificates.map((item) => ({ ...item, id: crypto.randomUUID() }))
+          : state.data.certificates,
+      },
+      isDirty: true,
+    })),
 
   updatePersonalInfo: (field, value) =>
     set((state) => ({

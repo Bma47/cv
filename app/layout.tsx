@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Noto_Kufi_Arabic, Tajawal, Cairo, Amiri, Almarai } from 'next/font/google'
 import { SiteWebMcpTools } from '@/components/webmcp/site-tools'
+import { Toaster } from '@/components/ui/sonner'
 import './globals.css'
 
 const notoKufiArabic = Noto_Kufi_Arabic({ 
@@ -94,6 +95,7 @@ export default function RootLayout({
     >
       <body className="font-sans antialiased bg-background" suppressHydrationWarning>
         {children}
+        <Toaster position="top-center" richColors closeButton dir="rtl" />
         <SiteWebMcpTools />
       </body>
     </html>
