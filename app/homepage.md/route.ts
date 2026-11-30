@@ -7,7 +7,7 @@ Create, edit, preview, and download a professional CV in Arabic or English.
 ## Features
 
 - Arabic and English CVs
-- Editable Modern and Minimal templates
+- Editable Modern, Minimal, Classic, and Executive templates
 - Color and typography customization
 - Live preview and PDF download
 

@@ -100,12 +100,14 @@ export interface ThemeSettings {
   accentColor: string
 }
 
+export type CVTemplate = 'modern' | 'minimal' | 'classic' | 'executive'
+
 export interface CV {
   id: string
   user_id: string
   title: string
   language?: CVLanguage
-  template: 'modern' | 'minimal'
+  template: CVTemplate
   data: CVData
   theme_settings: ThemeSettings
   photo_url?: string

@@ -1,7 +1,7 @@
 'use client'
 
 import { useCVStore } from '@/lib/stores/cv-store'
-import { ModernTemplate, MinimalTemplate } from './templates'
+import { ModernTemplate, MinimalTemplate, ClassicTemplate, ExecutiveTemplate } from './templates'
 
 type CVPreviewProps = {
   printMode?: boolean
@@ -23,14 +23,20 @@ export function CVPreview({ printMode = false }: CVPreviewProps) {
           overflow: 'visible',
         }}
       >
-        {template === 'modern' ? <ModernTemplate /> : <MinimalTemplate />}
+        {template === 'modern' ? <ModernTemplate />
+          : template === 'classic' ? <ClassicTemplate />
+            : template === 'executive' ? <ExecutiveTemplate />
+              : <MinimalTemplate />}
       </div>
     )
   }
 
   return (
     <div className="cv-header">
-      {template === 'modern' ? <ModernTemplate /> : <MinimalTemplate />}
+      {template === 'modern' ? <ModernTemplate />
+        : template === 'classic' ? <ClassicTemplate />
+          : template === 'executive' ? <ExecutiveTemplate />
+            : <MinimalTemplate />}
     </div>
   )
 }

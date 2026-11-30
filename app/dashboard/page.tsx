@@ -144,13 +144,9 @@ export default async function DashboardPage({
                           </CardTitle>
 
                           <CardDescription className="text-xs">
-                            {cv.template === 'modern'
-                              ? isEn
-                                ? 'Modern template'
-                                : 'قالب عصري'
-                              : isEn
-                                ? 'Minimal template'
-                                : 'قالب بسيط'}
+                            {isEn
+                              ? `${({ modern: 'Modern', minimal: 'Minimal', classic: 'Classic', executive: 'Executive' } as Record<string, string>)[cv.template] ?? 'Modern'} template`
+                              : `قالب ${({ modern: 'عصري', minimal: 'بسيط', classic: 'كلاسيكي', executive: 'تنفيذي' } as Record<string, string>)[cv.template] ?? 'عصري'}`}
                           </CardDescription>
                         </div>
                       </div>

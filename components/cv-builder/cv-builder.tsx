@@ -31,6 +31,7 @@ import {
   LogOut,
   ChevronRight,
   Menu,
+  Layout,
 } from 'lucide-react'
 import Link from 'next/link'
 
@@ -58,6 +59,7 @@ export function CVBuilder({
     title,
     setTitle,
     template,
+    setTemplate,
     data,
     themeSettings,
     photoUrl,
@@ -249,6 +251,27 @@ export function CVBuilder({
           </div>
 
           <div className="flex items-center gap-2">
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => {
+                const templates = ['modern', 'minimal', 'classic', 'executive'] as const
+                const nextIndex = (templates.indexOf(template) + 1) % templates.length
+                setTemplate(templates[nextIndex])
+              }}
+              aria-label={isEn ? 'Switch CV design' : 'تبديل تصميم السيرة الذاتية'}
+              title={isEn ? 'Switch CV design' : 'تبديل التصميم'}
+              className="gap-2"
+            >
+              <Layout className="h-4 w-4" />
+              <span className="hidden sm:inline">
+                {isEn
+                  ? `Design: ${{ modern: 'Modern', minimal: 'Minimal', classic: 'Classic', executive: 'Executive' }[template]}`
+                  : `التصميم: ${{ modern: 'عصري', minimal: 'بسيط', classic: 'كلاسيكي', executive: 'تنفيذي' }[template]}`}
+              </span>
+            </Button>
+
             <PDFExport className="h-9 px-3 shadow-sm" compact />
 
             <Button

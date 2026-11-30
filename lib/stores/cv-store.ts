@@ -10,6 +10,7 @@ import {
   Project,
   Certificate,
   CVSection,
+  CVTemplate,
 } from '@/lib/types/cv'
 
 type CVLanguage = 'ar' | 'en'
@@ -43,7 +44,7 @@ interface CVState {
   cvId: string | null
   title: string
   language: CVLanguage
-  template: 'modern' | 'minimal'
+  template: CVTemplate
   data: CVData
   themeSettings: ThemeSettings
   photoUrl: string | null
@@ -57,7 +58,7 @@ interface CVState {
   setCvId: (id: string | null) => void
   setTitle: (title: string) => void
   setLanguage: (language: CVLanguage) => void
-  setTemplate: (template: 'modern' | 'minimal') => void
+  setTemplate: (template: CVTemplate) => void
   setActiveSection: (section: CVSection) => void
   setPhotoUrl: (url: string | null) => void
   setBackgroundUrl: (url: string | null) => void
@@ -106,7 +107,7 @@ interface CVState {
     id: string
     title: string
     language?: CVLanguage
-    template: 'modern' | 'minimal'
+    template: CVTemplate
     data: CVData
     theme_settings: ThemeSettings
     photo_url?: string | null

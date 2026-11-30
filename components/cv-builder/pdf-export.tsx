@@ -4,7 +4,7 @@ import { useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Download, Loader2 } from 'lucide-react'
 import { useCVStore } from '@/lib/stores/cv-store'
-import { ModernTemplate, MinimalTemplate } from './templates'
+import { ModernTemplate, MinimalTemplate, ClassicTemplate, ExecutiveTemplate } from './templates'
 
 export function PDFExport({
   className,
@@ -204,7 +204,10 @@ export function PDFExport({
           pointerEvents: 'none',
         }}
       >
-        {template === 'modern' ? <ModernTemplate /> : <MinimalTemplate />}
+        {template === 'modern' ? <ModernTemplate />
+          : template === 'classic' ? <ClassicTemplate />
+            : template === 'executive' ? <ExecutiveTemplate />
+              : <MinimalTemplate />}
       </div>
     </>
   )

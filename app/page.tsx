@@ -102,7 +102,7 @@ export default async function Home({
         { icon: Download, title: 'PDF Export', description: 'Download your resume in high quality PDF' },
         { icon: Globe, title: 'Arabic & English', description: 'Create your CV in the language you need' },
         { icon: Palette, title: 'Customization', description: 'Choose colors, fonts, and layout' },
-        { icon: FileText, title: 'Multiple Templates', description: 'Modern and simple CV templates' },
+        { icon: FileText, title: 'Multiple Templates', description: 'Modern, minimal, classic, and executive CV designs' },
       ]
     : [
         { icon: Sparkles, title: 'تصميم عصري', description: 'قوالب احترافية مناسبة لسوق العمل' },
@@ -110,7 +110,7 @@ export default async function Home({
         { icon: Download, title: 'تصدير PDF', description: 'حمّل سيرتك الذاتية بجودة عالية' },
         { icon: Globe, title: 'عربي وإنجليزي', description: 'أنشئ سيرتك باللغة التي تناسبك' },
         { icon: Palette, title: 'تخصيص كامل', description: 'اختر الألوان والخطوط والتنسيق' },
-        { icon: FileText, title: 'قوالب متعددة', description: 'قوالب عصرية وبسيطة جاهزة' },
+        { icon: FileText, title: 'قوالب متعددة', description: 'تصاميم عصرية وبسيطة وكلاسيكية وتنفيذية' },
       ]
 
   const examples = isEn

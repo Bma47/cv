@@ -34,7 +34,10 @@ export async function PATCH(request: Request, { params }: RouteContext) {
     const fields: Array<[string, unknown]> = []
     if (typeof body.title === 'string') fields.push(['title', body.title.trim()])
     if (body.language !== undefined) fields.push(['language', body.language === 'en' ? 'en' : 'ar'])
-    if (body.template !== undefined) fields.push(['template', body.template === 'minimal' ? 'minimal' : 'modern'])
+    if (body.template !== undefined) {
+      const allowedTemplates = ['modern', 'minimal', 'classic', 'executive'] as const
+      fields.push(['template', allowedTemplates.includes(body.template) ? body.template : 'modern'])
+    }
     if (body.data !== undefined) fields.push(['data', JSON.stringify(body.data)])
     if (body.theme_settings !== undefined) fields.push(['theme_settings', JSON.stringify(body.theme_settings)])
     if (body.photo_url !== undefined) fields.push(['photo_url', body.photo_url])

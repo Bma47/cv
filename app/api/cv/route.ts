@@ -27,7 +27,8 @@ export async function POST(request: Request) {
 
     const body = await request.json()
     const language = body.language === 'en' ? 'en' : 'ar'
-    const template = body.template === 'minimal' ? 'minimal' : 'modern'
+    const allowedTemplates = ['modern', 'minimal', 'classic', 'executive'] as const
+    const template = allowedTemplates.includes(body.template) ? body.template : 'modern'
     const id = randomUUID()
     await query(
       `INSERT INTO cvs

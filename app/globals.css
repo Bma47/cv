@@ -357,6 +357,43 @@
   overflow-wrap: anywhere;
 }
 
+/* Classic: a restrained left-aligned header with a strong top rule. */
+.cv-template-classic {
+  border-top: 7px solid var(--cv-primary, #1e40af);
+}
+.cv-template-classic > .text-center {
+  text-align: start;
+  padding-bottom: 1.25rem;
+}
+.cv-template-classic > .text-center > div:first-child:has(img) {
+  margin-inline: 0;
+}
+.cv-template-classic > .text-center .justify-center {
+  justify-content: flex-start;
+}
+.cv-template-classic h1 {
+  letter-spacing: -0.025em;
+}
+
+/* Executive: high-contrast sidebar variation of the modern two-column CV. */
+.cv-template-executive .cv-template-modern > div:last-child > div:last-child {
+  background: #172554;
+  color: #f8fafc;
+  border-color: #334155;
+}
+.cv-template-executive .cv-template-modern > div:last-child > div:last-child h2 {
+  color: #fff !important;
+  border-color: rgb(255 255 255 / 35%) !important;
+}
+.cv-template-executive .cv-template-modern > div:last-child > div:last-child .text-gray-600,
+.cv-template-executive .cv-template-modern > div:last-child > div:last-child .text-gray-500 {
+  color: #cbd5e1;
+}
+.cv-template-executive .cv-template-modern > div:last-child > div:last-child .bg-gray-200 {
+  background: rgb(255 255 255 / 15%);
+  color: #fff;
+}
+
 
 @media print {
 

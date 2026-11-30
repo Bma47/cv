@@ -2,6 +2,7 @@
 
 import { useSearchParams } from 'next/navigation'
 import { useCVStore } from '@/lib/stores/cv-store'
+import type { CVTemplate } from '@/lib/types/cv'
 import { ARABIC_FONTS } from '@/lib/types/cv'
 import { Label } from '@/components/ui/label'
 import { Input } from '@/components/ui/input'
@@ -89,53 +90,40 @@ export function SettingsPanel() {
           <RadioGroup
             value={template}
             onValueChange={(value) =>
-              setTemplate(value as 'modern' | 'minimal')
+              setTemplate(value as CVTemplate)
             }
-            className="grid grid-cols-2 gap-4"
+            className="grid grid-cols-2 gap-3"
           >
-            <div>
-              <RadioGroupItem
-                value="modern"
-                id="modern"
-                className="peer sr-only"
-              />
-
-              <Label
-                htmlFor="modern"
-                className="flex flex-col items-center rounded-md border-2 border-muted bg-popover p-4 cursor-pointer hover:bg-accent peer-data-[state=checked]:border-primary"
-              >
-                <div className="w-full h-16 bg-primary/20 rounded mb-2 flex">
-                  <div className="w-2/3 bg-primary/10"></div>
-                  <div className="w-1/3 bg-primary/30"></div>
-                </div>
-
-                <span>
-                  {isEn ? 'Modern' : 'عصري'}
-                </span>
-              </Label>
-            </div>
-
-            <div>
-              <RadioGroupItem
-                value="minimal"
-                id="minimal"
-                className="peer sr-only"
-              />
-
-              <Label
-                htmlFor="minimal"
-                className="flex flex-col items-center rounded-md border-2 border-muted bg-popover p-4 cursor-pointer hover:bg-accent peer-data-[state=checked]:border-primary"
-              >
-                <div className="w-full h-16 bg-muted rounded mb-2">
-                  <div className="w-3/4 h-3 bg-primary/30 mx-auto mt-2 rounded"></div>
-                  <div className="w-1/2 h-2 bg-primary/20 mx-auto mt-2 rounded"></div>
-                </div>
-
-                <span>
-                  {isEn ? 'Minimal' : 'بسيط'}
-                </span>
-              </Label>
-            </div>
+            {([
+              { id: 'modern', en: 'Modern', ar: 'عصري', preview: 'flex' },
+              { id: 'minimal', en: 'Minimal', ar: 'بسيط', preview: 'center' },
+              { id: 'classic', en: 'Classic', ar: 'كلاسيكي', preview: 'classic' },
+              { id: 'executive', en: 'Executive', ar: 'تنفيذي', preview: 'executive' },
+            ] as const).map((item) => (
+              <div key={item.id}>
+                <RadioGroupItem value={item.id} id={`template-${item.id}`} className="peer sr-only" />
+                <Label
+                  htmlFor={`template-${item.id}`}
+                  className="flex flex-col items-center rounded-md border-2 border-muted bg-popover p-3 cursor-pointer hover:bg-accent peer-data-[state=checked]:border-primary peer-focus-visible:ring-2 peer-focus-visible:ring-ring"
+                >
+                  <div className="w-full h-16 rounded mb-2 border bg-background overflow-hidden p-2">
+                    {item.preview === 'flex' && (
+                      <div className="flex h-full gap-1"><div className="w-2/3 space-y-1"><div className="h-3 bg-primary/30 rounded"/><div className="h-1 bg-muted rounded"/><div className="h-1 bg-muted rounded"/></div><div className="w-1/3 bg-primary/10 rounded"/></div>
+                    )}
+                    {item.preview === 'center' && (
+                      <div className="space-y-1.5 pt-1"><div className="h-2 w-1/2 mx-auto bg-primary/30 rounded"/><div className="h-1 w-1/3 mx-auto bg-muted rounded"/><div className="h-px bg-primary/30 mt-2"/><div className="h-1 bg-muted rounded"/></div>
+                    )}
+                    {item.preview === 'classic' && (
+                      <div className="h-full border-s-4 border-primary ps-2 space-y-1"><div className="h-2 w-2/3 bg-primary/30 rounded"/><div className="h-1 w-1/3 bg-muted rounded"/><div className="h-px bg-muted mt-2"/><div className="h-1 bg-muted rounded"/></div>
+                    )}
+                    {item.preview === 'executive' && (
+                      <div className="flex h-full gap-1"><div className="w-1/3 bg-slate-700 rounded"/><div className="flex-1 space-y-1"><div className="h-3 bg-primary/30 rounded"/><div className="h-1 bg-muted rounded"/><div className="h-1 bg-muted rounded"/></div></div>
+                    )}
+                  </div>
+                  <span className="text-sm">{isEn ? item.en : item.ar}</span>
+                </Label>
+              </div>
+            ))}
           </RadioGroup>
         </CardContent>
       </Card>
