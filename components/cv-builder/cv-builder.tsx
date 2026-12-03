@@ -280,6 +280,7 @@ export function CVBuilder({
             <ChevronRight className="h-4 w-4 text-muted-foreground hidden sm:inline" />
 
             <Input
+              name="cv-title"
               value={title}
               onChange={(e) =>
                 setTitle(e.target.value)

@@ -170,6 +170,7 @@ export function SettingsPanel() {
 
               <Input
                 type="color"
+                name="primaryColor"
                 value={themeSettings.primaryColor}
                 onChange={(e) =>
                   updateThemeSetting(
@@ -192,6 +193,7 @@ export function SettingsPanel() {
             <div className="flex gap-2">
               <Input
                 type="color"
+                name="accentColor"
                 value={themeSettings.accentColor}
                 onChange={(e) =>
                   updateThemeSetting(
@@ -203,6 +205,7 @@ export function SettingsPanel() {
               />
 
               <Input
+                name="accentColorHex"
                 value={themeSettings.accentColor}
                 onChange={(e) =>
                   updateThemeSetting(
@@ -224,6 +227,7 @@ export function SettingsPanel() {
             <div className="flex gap-2">
 <Input
   type="text"
+  name="backgroundColorHex"
   value={themeSettings.backgroundColor}
   onChange={(e) => {
     let value = e.target.value.trim()
@@ -239,6 +243,7 @@ export function SettingsPanel() {
 />
 
               <Input
+                name="backgroundColor"
                 value={themeSettings.backgroundColor}
                 onChange={(e) =>
                   updateThemeSetting(

@@ -79,6 +79,7 @@ export function PhotoUpload() {
           <div className="relative">
             <input
               type="file"
+              name="photo"
               accept="image/jpeg,image/png,image/webp"
               onChange={handleUpload}
               className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
