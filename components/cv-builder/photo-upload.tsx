@@ -80,6 +80,7 @@ export function PhotoUpload() {
             <input
               type="file"
               name="photo"
+              autoComplete="off"
               accept="image/jpeg,image/png,image/webp"
               onChange={handleUpload}
               className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
