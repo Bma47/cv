@@ -89,16 +89,6 @@ export interface CVData {
   certificates: Certificate[]
 }
 
-export type GeneratedCVData = {
-  personalInfo: Partial<PersonalInfo>
-  experiences: Omit<Experience, 'id'>[]
-  education: Omit<Education, 'id'>[]
-  skills: Omit<Skill, 'id'>[]
-  languages: Omit<Language, 'id'>[]
-  projects: Omit<Project, 'id'>[]
-  certificates: Omit<Certificate, 'id'>[]
-}
-
 export interface ThemeSettings {
   primaryColor: string
   fontFamily: string

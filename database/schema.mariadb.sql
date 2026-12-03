@@ -32,5 +32,5 @@ CREATE TABLE IF NOT EXISTS cvs (
   CONSTRAINT cvs_user_fk
     FOREIGN KEY (user_id) REFERENCES app_users(id) ON DELETE CASCADE,
   CONSTRAINT cvs_language_check CHECK (language IN ('ar', 'en')),
-  CONSTRAINT cvs_template_check CHECK (template IN ('modern', 'minimal'))
+  CONSTRAINT cvs_template_check CHECK (template IN ('modern', 'minimal', 'classic', 'executive'))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

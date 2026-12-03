@@ -11,8 +11,12 @@ import {
   Certificate,
   CVSection,
   CVTemplate,
-  GeneratedCVData,
 } from '@/lib/types/cv'
+import {
+  normalizeCVData,
+  normalizeTemplate,
+  normalizeThemeSettings,
+} from '@/lib/cv-normalize'
 
 type CVLanguage = 'ar' | 'en'
 
@@ -66,7 +70,6 @@ interface CVState {
   setIsDirty: (isDirty: boolean) => void
   setIsSaving: (isSaving: boolean) => void
   setSectionOrder: (order: CVSection[]) => void
-  applyGeneratedData: (generated: GeneratedCVData) => void
 
   updatePersonalInfo: (field: keyof CVData['personalInfo'], value: string) => void
 
@@ -167,37 +170,6 @@ export const useCVStore = create<CVState>((set) => ({
   setIsDirty: (isDirty) => set({ isDirty }),
   setIsSaving: (isSaving) => set({ isSaving }),
   setSectionOrder: (order) => set({ sectionOrder: order, isDirty: true }),
-
-  applyGeneratedData: (generated) =>
-    set((state) => ({
-      data: {
-        personalInfo: {
-          ...state.data.personalInfo,
-          ...Object.fromEntries(
-            Object.entries(generated.personalInfo).filter(([, value]) => typeof value === 'string' && value.trim()),
-          ),
-        },
-        experiences: generated.experiences.length
-          ? generated.experiences.map((item) => ({ ...item, id: crypto.randomUUID() }))
-          : state.data.experiences,
-        education: generated.education.length
-          ? generated.education.map((item) => ({ ...item, id: crypto.randomUUID() }))
-          : state.data.education,
-        skills: generated.skills.length
-          ? generated.skills.map((item) => ({ ...item, id: crypto.randomUUID() }))
-          : state.data.skills,
-        languages: generated.languages.length
-          ? generated.languages.map((item) => ({ ...item, id: crypto.randomUUID() }))
-          : state.data.languages,
-        projects: generated.projects.length
-          ? generated.projects.map((item) => ({ ...item, id: crypto.randomUUID() }))
-          : state.data.projects,
-        certificates: generated.certificates.length
-          ? generated.certificates.map((item) => ({ ...item, id: crypto.randomUUID() }))
-          : state.data.certificates,
-      },
-      isDirty: true,
-    })),
 
   updatePersonalInfo: (field, value) =>
     set((state) => ({
@@ -431,22 +403,26 @@ export const useCVStore = create<CVState>((set) => ({
     })),
 
   loadCV: (cv, displayLanguage) => {
-    const language = displayLanguage ?? cv.language ?? 'ar'
+    const storedLanguage: CVLanguage = cv.language === 'en' ? 'en' : 'ar'
+    const language = displayLanguage ?? storedLanguage
+    const storedTitle = typeof cv.title === 'string' ? cv.title.trim() : ''
     const title =
-      cv.title === 'سيرتي الذاتية' || cv.title === 'My Resume'
+      !storedTitle ||
+      storedTitle === 'سيرتي الذاتية' ||
+      storedTitle === 'My Resume'
         ? getDefaultTitle(language)
-        : cv.title
+        : storedTitle
 
     set({
       cvId: cv.id,
       title,
       language,
-      template: cv.template,
-      data: cv.data,
-      themeSettings: cv.theme_settings,
-      photoUrl: cv.photo_url || null,
-      backgroundUrl: cv.background_url || null,
-      isDirty: language !== (cv.language ?? 'ar') || title !== cv.title,
+      template: normalizeTemplate(cv.template),
+      data: normalizeCVData(cv.data),
+      themeSettings: normalizeThemeSettings(cv.theme_settings),
+      photoUrl: typeof cv.photo_url === 'string' ? cv.photo_url : null,
+      backgroundUrl: typeof cv.background_url === 'string' ? cv.background_url : null,
+      isDirty: language !== storedLanguage || title !== cv.title,
     })
   },
 

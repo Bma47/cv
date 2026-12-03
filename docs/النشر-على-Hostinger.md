@@ -16,7 +16,6 @@
 4. اختر إطار **Next.js** وإصدار **Node.js 24**.
 5. استخدم أمر البناء `npm run build` وأمر التشغيل `npm run start` إذا طلبتهما الشاشة.
 6. أضف `DB_DRIVER=mysql` و`DB_HOST=127.0.0.1` و`DB_PORT=3306` و`DB_NAME` و`DB_USER` و`DB_PASSWORD`، إضافة إلى `NODE_ENV=production`. يقبل التطبيق أيضًا أسماء `MYSQL_HOST` و`MYSQL_PORT` و`MYSQL_DATABASE` و`MYSQL_USER` و`MYSQL_PASSWORD`. أضفها من إعدادات Environment Variables في Hostinger، ولا ترفع ملف `.env` إلى GitHub. إذا غاب `DB_DRIVER` فوجود `DB_NAME` يختار MySQL تلقائيًا.
-   لتشغيل تعبئة السيرة بالذكاء الاصطناعي مجانًا ضمن حدود Google AI Studio، أضف المفتاح كـ`GEMINI_API_KEY`، والنموذج الافتراضي `gemini-3.8-flash` ويمكن تغييره عبر `GEMINI_MODEL`. يختار التطبيق Gemini إذا توفر مفتاحه، ثم OpenAI، ثم Gateway. خطط Gemini المجانية محدودة وقد تستخدم Google الطلبات لتحسين منتجاتها؛ لا ترسل معلومات حساسة ما لم تكن موافقًا على شروط المزود. مفاتيح OpenAI وGateway اختيارية ويمكن ضبطها عبر `OPENAI_API_KEY` أو `AI_GATEWAY_API_KEY`. ضع المفاتيح كقيم سرية في Hostinger فقط، لا في ملفات المشروع أو GitHub، ثم أعد تشغيل التطبيق/انشر build جديدًا.
 7. أضف `CV_UPLOAD_DIR` كمسار قابل للكتابة خارج مجلدات البناء. Hostinger ينشئ مجلد بناء جديدًا عند كل نشر، ويُدار محتوى مجلدات البناء بواسطة منصة النشر.
 8. انشر التطبيق، فعّل SSL، ثم اختبر التسجيل والدخول وإنشاء CV ورفع صورة.
 

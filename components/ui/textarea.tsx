@@ -2,9 +2,12 @@ import * as React from 'react'
 
 import { cn } from '@/lib/utils'
 
-function Textarea({ className, ...props }: React.ComponentProps<'textarea'>) {
+function Textarea({ className, name, id, autoComplete, ...props }: React.ComponentProps<'textarea'>) {
   return (
     <textarea
+      id={id}
+      name={name ?? id}
+      autoComplete={autoComplete ?? 'off'}
       suppressHydrationWarning
       data-slot="textarea"
       className={cn(

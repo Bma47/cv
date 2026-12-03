@@ -1,6 +1,14 @@
 import { NextResponse } from 'next/server'
 import { getCurrentUser } from '@/lib/auth/session'
 import { query } from '@/lib/db'
+import {
+  normalizeCVData,
+  normalizePhotoUrl,
+  normalizeTemplate,
+  normalizeThemeSettings,
+  normalizeTitle,
+} from '@/lib/cv-normalize'
+import { ensureCvSchema, isTemplateConstraintError } from '@/lib/schema'
 
 type RouteContext = { params: Promise<{ id: string }> }
 
@@ -31,17 +39,30 @@ export async function PATCH(request: Request, { params }: RouteContext) {
 
     const { id } = await params
     const body = await request.json()
+    const language = body.language === 'en' ? 'en' : 'ar'
     const fields: Array<[string, unknown]> = []
-    if (typeof body.title === 'string') fields.push(['title', body.title.trim()])
-    if (body.language !== undefined) fields.push(['language', body.language === 'en' ? 'en' : 'ar'])
-    if (body.template !== undefined) {
-      const allowedTemplates = ['modern', 'minimal', 'classic', 'executive'] as const
-      fields.push(['template', allowedTemplates.includes(body.template) ? body.template : 'modern'])
+
+    if (typeof body.title === 'string') {
+      fields.push(['title', normalizeTitle(body.title, language)])
     }
-    if (body.data !== undefined) fields.push(['data', JSON.stringify(body.data)])
-    if (body.theme_settings !== undefined) fields.push(['theme_settings', JSON.stringify(body.theme_settings)])
-    if (body.photo_url !== undefined) fields.push(['photo_url', body.photo_url])
-    if (body.background_url !== undefined) fields.push(['background_url', body.background_url])
+    if (body.language !== undefined) {
+      fields.push(['language', language])
+    }
+    if (body.template !== undefined) {
+      fields.push(['template', normalizeTemplate(body.template)])
+    }
+    if (body.data !== undefined) {
+      fields.push(['data', JSON.stringify(normalizeCVData(body.data))])
+    }
+    if (body.theme_settings !== undefined) {
+      fields.push(['theme_settings', JSON.stringify(normalizeThemeSettings(body.theme_settings))])
+    }
+    if (body.photo_url !== undefined) {
+      fields.push(['photo_url', normalizePhotoUrl(body.photo_url)])
+    }
+    if (body.background_url !== undefined) {
+      fields.push(['background_url', normalizePhotoUrl(body.background_url)])
+    }
 
     const columns: Record<string, string> = {
       title: 'title',
@@ -62,11 +83,30 @@ export async function PATCH(request: Request, { params }: RouteContext) {
     assignments.push('updated_at = CURRENT_TIMESTAMP')
     values.push(id, user.id)
 
-    await query(
-      `UPDATE cvs SET ${assignments.join(', ')}
-       WHERE id = ? AND user_id = ?`,
-      values,
-    )
+    const update = () =>
+      query(
+        `UPDATE cvs SET ${assignments.join(', ')}
+         WHERE id = ? AND user_id = ?`,
+        values,
+      )
+
+    // Repair databases created before the Classic/Executive templates existed.
+    if (fields.some(([key]) => key === 'template')) {
+      try {
+        await ensureCvSchema()
+      } catch (error) {
+        console.error('CV schema check failed:', error)
+      }
+    }
+
+    try {
+      await update()
+    } catch (error) {
+      if (!isTemplateConstraintError(error)) throw error
+      await ensureCvSchema()
+      await update()
+    }
+
     const result = await query('SELECT * FROM cvs WHERE id = ? AND user_id = ? LIMIT 1', [id, user.id])
     if (!result.rows[0]) {
       return NextResponse.json({ error: 'السيرة الذاتية غير موجودة' }, { status: 404 })

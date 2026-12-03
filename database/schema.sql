@@ -23,7 +23,7 @@ CREATE TABLE IF NOT EXISTS cvs (
   user_id uuid NOT NULL REFERENCES app_users(id) ON DELETE CASCADE,
   title text NOT NULL DEFAULT 'سيرتي الذاتية',
   language text NOT NULL DEFAULT 'ar' CHECK (language IN ('ar', 'en')),
-  template text NOT NULL DEFAULT 'modern' CHECK (template IN ('modern', 'minimal')),
+  template text NOT NULL DEFAULT 'modern' CHECK (template IN ('modern', 'minimal', 'classic', 'executive')),
   data jsonb NOT NULL DEFAULT '{
     "personalInfo": {
       "fullName": "",

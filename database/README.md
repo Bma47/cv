@@ -34,6 +34,12 @@ The app supports PostgreSQL and MariaDB. Select the driver with `DB_DRIVER`.
    to run when the MariaDB tables already contain rows and never changes the
    PostgreSQL source. It does not copy sessions or uploaded image files.
 
+Databases created before the Classic/Executive templates were added have an
+older `cvs_template_check` constraint that only accepts `modern` and `minimal`.
+The app repairs that constraint automatically on the first CV request, as long
+as the database user can run `ALTER TABLE`. You can also apply one of the files
+in `database/migrations/` manually through phpMyAdmin or `psql`.
+
 The app stores account records, sessions, and CVs in the selected database.
 Uploaded photos are stored under `storage/uploads/` by default; on Hostinger,
 set `CV_UPLOAD_DIR` to a writable

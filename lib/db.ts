@@ -9,7 +9,7 @@ const globalForDb = globalThis as typeof globalThis & {
   mysqlPool?: MySQLPool
 }
 
-function getDriver(): DatabaseDriver {
+export function getDatabaseDriver(): DatabaseDriver {
   // Hostinger commonly provides DB_HOST/DB_NAME/DB_USER/DB_PASSWORD. Treat
   // those settings as MySQL unless the caller explicitly selects a driver.
   const configuredDriver = process.env.DB_DRIVER?.trim().toLowerCase()
@@ -80,7 +80,7 @@ export async function query<T extends QueryResultRow = QueryResultRow>(
   sql: string,
   values: unknown[] = [],
 ): Promise<QueryResult<T>> {
-  if (getDriver() === 'postgres') {
+  if (getDatabaseDriver() === 'postgres') {
     const result = await getPostgresPool().query<T>(toPostgresPlaceholders(sql), values)
     return { rows: result.rows, rowCount: result.rowCount ?? result.rows.length }
   }
